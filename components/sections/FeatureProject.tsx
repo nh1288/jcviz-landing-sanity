@@ -1,55 +1,88 @@
 /**
- * Feature Project — full-width project-opener / cover spread (Phase 1).
+ * Feature Project — full-width project-opener / cover spread.
  *
- * A full-bleed cinematic section (not a boxed container): top labels pinned
- * to the top, a large headline bottom-left, client/scope/year/location meta
- * bottom-right, with a faint architectural massing placeholder behind.
- * Content is hardcoded for concept review; a CMS-backed version is a planned
- * follow-up. Static -> server component.
+ * Full-bleed cinematic section: top labels, a large serif headline
+ * bottom-left, client/scope/year/location meta bottom-right. A CMS image
+ * fills the background when set; otherwise the architectural massing
+ * placeholder (.fp-bg) shows. CMS-backed -> server component.
  */
 
-export function FeatureProject() {
+import { Fragment } from 'react';
+
+import { SanityImage } from '@/components/ui/SanityImage';
+import type { FeatureProjectData } from '@/lib/types';
+
+type FeatureProjectProps = {
+	data: FeatureProjectData;
+};
+
+/**
+ * Render the headline with line breaks, wrapping the first occurrence of
+ * `accent` (if present) in gold italic.
+ */
+function renderHeadline(headline: string, accent?: string) {
+	const lines = headline.split('\n');
+	return lines.map((line, i) => {
+		let content: React.ReactNode = line;
+		if (accent && line.includes(accent)) {
+			const [before, ...rest] = line.split(accent);
+			content = (
+				<>
+					{before}
+					<span className="gold it">{accent}</span>
+					{rest.join(accent)}
+				</>
+			);
+		}
+		return (
+			<Fragment key={i}>
+				{content}
+				{i < lines.length - 1 ? <br /> : null}
+			</Fragment>
+		);
+	});
+}
+
+export function FeatureProject({ data }: FeatureProjectProps) {
+	if (data.visible === false) return null;
+
+	const meta: Array<[string, string | undefined]> = [
+		['Client', data.client],
+		['Scope', data.scope],
+		['Year', data.year],
+		['Location', data.location],
+	];
+	const rows = meta.filter(([, v]) => Boolean(v));
+
 	return (
 		<section className="feature-project" id="feature-project" data-reveal>
 			<div className="fp-bg" aria-hidden="true" />
+			<SanityImage image={data.image} className="fp-img" sizes="100vw" />
+			{data.image?.src ? <div className="fp-scrim" aria-hidden="true" /> : null}
 
 			<div className="fp-inner">
 				<div className="fp-top">
-					<span className="fp-label">Feature Project / 001</span>
-					<span className="fp-reel">Real Estate Visual Reel &middot; 2026</span>
+					{data.label ? <span className="fp-label">{data.label}</span> : null}
+					{data.reelLabel ? (
+						<span className="fp-reel">{data.reelLabel}</span>
+					) : null}
 				</div>
 
 				<div className="fp-body">
 					<h2 className="fp-headline display">
-						The <span className="gold it">Crescent Bay</span>
-						<br />
-						Masterplan — a
-						<br />
-						<span className="gold it">142-hectare</span>
-						<br />
-						riverside
-						<br />
-						township.
+						{renderHeadline(data.headline, data.accent)}
 					</h2>
 
-					<dl className="fp-meta">
-						<div className="fp-meta-row">
-							<dt>Client</dt>
-							<dd>Confidential Real Estate Developer</dd>
-						</div>
-						<div className="fp-meta-row">
-							<dt>Scope</dt>
-							<dd>Masterplan &middot; Still Images &middot; Brand Film</dd>
-						</div>
-						<div className="fp-meta-row">
-							<dt>Year</dt>
-							<dd>2025 — 2026</dd>
-						</div>
-						<div className="fp-meta-row">
-							<dt>Location</dt>
-							<dd>Việt Nam</dd>
-						</div>
-					</dl>
+					{rows.length > 0 ? (
+						<dl className="fp-meta">
+							{rows.map(([label, value]) => (
+								<div className="fp-meta-row" key={label}>
+									<dt>{label}</dt>
+									<dd>{value}</dd>
+								</div>
+							))}
+						</dl>
+					) : null}
 				</div>
 			</div>
 		</section>

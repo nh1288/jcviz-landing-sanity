@@ -39,6 +39,14 @@ export const heroSection = defineType({
 			group: 'content',
 		}),
 		defineField({
+			name: 'backgroundImage',
+			title: 'Background image',
+			type: 'imageWithAlt',
+			description:
+				'Full-bleed hero image behind the headline. Leave empty to keep the cinematic gradient. Recommended 2400×1500+ landscape.',
+			group: 'content',
+		}),
+		defineField({
 			name: 'primaryCta',
 			title: 'Primary CTA (gold button)',
 			type: 'cta',

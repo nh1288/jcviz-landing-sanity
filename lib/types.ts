@@ -27,6 +27,10 @@ export type ImageWithAlt = {
 	src: string;
 	alt: string;
 	caption?: string;
+	width?: number;
+	height?: number;
+	/** Base64 low-quality image placeholder from Sanity asset metadata. */
+	lqip?: string;
 };
 
 export type NavItem = {
@@ -44,6 +48,7 @@ export type SiteSettings = {
 	tagline?: string;
 	brandName: string;
 	brandSub?: string;
+	zaloUrl?: string;
 	navItems: NavItem[];
 	footerDescription?: string;
 	footerColumns: FooterColumn[];
@@ -53,6 +58,7 @@ export type HeroData = {
 	eyebrow?: string;
 	headline: HeadlineWithAccent;
 	subheadline?: string;
+	backgroundImage?: ImageWithAlt;
 	primaryCta?: Cta;
 	secondaryCta?: Cta;
 	topMeta?: {
@@ -153,11 +159,25 @@ export type PortfolioItem = {
 };
 
 export type FinalCtaData = {
+	showBooking?: boolean;
 	eyebrow?: string;
 	headline: HeadlineWithAccent;
 	body?: string;
 	primaryCta?: Cta;
 	secondaryCta?: Cta;
+};
+
+export type FeatureProjectData = {
+	label?: string;
+	reelLabel?: string;
+	headline: string;
+	accent?: string;
+	client?: string;
+	scope?: string;
+	year?: string;
+	location?: string;
+	image?: ImageWithAlt;
+	visible?: boolean;
 };
 
 export type StudioData = {
@@ -195,6 +215,7 @@ export type LandingContent = {
 	site: SiteSettings;
 	hero: HeroData;
 	positioning: PositioningData;
+	feature: FeatureProjectData;
 	services: Service[];
 	valuePoints: ValuePoint[];
 	projectTypes: ProjectType[];

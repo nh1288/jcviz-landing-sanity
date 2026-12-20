@@ -47,6 +47,7 @@ export const structure: StructureResolver = (S, context) =>
 			// Page sections, in scroll order.
 			singleton(S, 'heroSection', 'Hero'),
 			singleton(S, 'positioningSection', 'Positioning'),
+			singleton(S, 'featureProject', 'Feature Project'),
 			orderable(S, context, 'service', 'Services'),
 			orderable(S, context, 'valuePoint', 'Value Pillars'),
 			orderable(S, context, 'projectType', 'Project Types'),

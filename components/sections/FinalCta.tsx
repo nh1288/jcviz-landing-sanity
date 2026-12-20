@@ -1,22 +1,28 @@
 /**
- * Final CTA — closing call-to-action.
+ * Final CTA — closing call-to-action with the project-brief form.
+ *
+ * The "Send Project Brief" form (BriefForm, posts to /api/brief) replaces
+ * the old mailto button. A Zalo button + phone line sit beside it as
+ * secondary contact routes.
  */
 
-import { Button } from '@/components/ui/Button';
+import { BriefForm } from '@/components/ui/BriefForm';
 import type { FinalCtaData } from '@/lib/types';
 
 type FinalCtaProps = {
 	data: FinalCtaData;
+	zaloUrl?: string;
+	phone?: string;
 };
 
-export function FinalCta({ data }: FinalCtaProps) {
+export function FinalCta({ data, zaloUrl, phone }: FinalCtaProps) {
 	const h = data.headline;
 
 	return (
 		<section className="cta-final" id="contact">
 			<div className="bg" aria-hidden="true"></div>
 			<div className="content" data-reveal>
-				{data.eyebrow ? (
+				{data.showBooking !== false && data.eyebrow ? (
 					<div className="eyebrow">{data.eyebrow}</div>
 				) : null}
 				<h2>
@@ -42,10 +48,28 @@ export function FinalCta({ data }: FinalCtaProps) {
 					{h.suffix ?? ''}
 				</h2>
 				{data.body ? <p>{data.body}</p> : null}
-				<div className="actions">
-					<Button cta={data.primaryCta} variant="gold" />
-					<Button cta={data.secondaryCta} variant="ghost" arrow={false} />
-				</div>
+
+				<BriefForm />
+
+				{zaloUrl || phone ? (
+					<div className="final-contact">
+						{zaloUrl ? (
+							<a
+								className="btn btn-ghost"
+								href={zaloUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Chat on Zalo <span className="arr">→</span>
+							</a>
+						) : null}
+						{phone ? (
+							<a className="btn-line" href={`tel:${phone.replace(/\s+/g, '')}`}>
+								Call {phone}
+							</a>
+						) : null}
+					</div>
+				) : null}
 			</div>
 		</section>
 	);

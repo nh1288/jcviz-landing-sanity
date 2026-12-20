@@ -49,6 +49,13 @@ export const siteSettings = defineType({
 			group: 'brand',
 		}),
 		defineField({
+			name: 'zaloUrl',
+			title: 'Zalo link',
+			type: 'url',
+			description: 'Zalo chat/profile link for the "Chat on Zalo" button (e.g. https://zalo.me/...). Leave empty to hide the button.',
+			group: 'brand',
+		}),
+		defineField({
 			name: 'navItems',
 			title: 'Primary navigation',
 			group: 'nav',

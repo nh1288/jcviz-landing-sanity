@@ -15,6 +15,7 @@ import { imageWithAlt } from './objects/imageWithAlt';
 
 // Singletons (one document each).
 import { contactInfo } from './singletons/contactInfo';
+import { featureProject } from './singletons/featureProject';
 import { finalCta } from './singletons/finalCta';
 import { heroSection } from './singletons/heroSection';
 import { positioningSection } from './singletons/positioningSection';
@@ -40,6 +41,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
 	siteSettings,
 	heroSection,
 	positioningSection,
+	featureProject,
 	studioSection,
 	finalCta,
 	contactInfo,

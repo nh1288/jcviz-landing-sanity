@@ -74,14 +74,18 @@ export default async function HomePage() {
 	return (
 		<main id="main">
 			<Hero data={c.hero} />
-			<Positioning data={c.positioning} />
+			<Positioning data={c.positioning} feature={c.feature} />
 			<Services items={c.services} />
 			<Value items={c.valuePoints} />
 			<ProjectTypes items={c.projectTypes} />
 			<Process items={c.processSteps} />
 			<PortfolioPreview items={c.portfolioItems} />
 			<Studio data={c.studio} team={c.team} />
-			<FinalCta data={c.finalCta} />
+			<FinalCta
+				data={c.finalCta}
+				zaloUrl={c.site.zaloUrl}
+				phone={c.contact.phone}
+			/>
 		</main>
 	);
 }

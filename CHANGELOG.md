@@ -1,5 +1,15 @@
 ﻿# CHANGELOG - JCVIZ Landing Page
 
+## [2026-12-20] Investor-ready: real images + project-brief form + content from CMS
+- Anh that tu Sanity cho Hero / Feature Project / Selected Frames / Services qua `next/image` (AVIF/WebP + blur LQIP, hero `priority`, alt bat buoc). Field anh trong -> placeholder trung tinh, khong vo layout. next.config `formats` + `IMAGE_FRAGMENT` them width/height/lqip + component `SanityImage`.
+- Feature Project CMS-hoa (singleton `featureProject`) -> xoa het chuoi mau hardcode (Crescent Bay, Riverbend Heights, Villa Aria, Boulevard 88, Crescent Park, Aurora Bay, The Spire) + "Q3 2026" khoi code; fallback trung tinh.
+- Nhan booking = field + toggle an/hien (`finalCta.showBooking`), sua qua /studio.
+- Form "Send Project Brief" thay mailto: name/company/email/phone/projectType/deadline/fileLink/notes -> `POST /api/brief` -> email ve studio qua Resend; validate + honeypot + min-fill-time + rate-limit nhe (in-memory); trang thai success/error. Nut Zalo (`siteSettings.zaloUrl`). **Email-only, KHONG ghi Sanity -> KHONG can write token tren Vercel (giu rule bao mat).**
+- Reveal <=0.6s + nhay anchor hien ngay + `scroll-margin-top` chong header che; giu `prefers-reduced-motion`.
+- Dep moi: `resend` 6.50.0 (ghi `docs/DEPENDENCIES.md`).
+- Verify: tsc pass; dev `/` + `/studio` 200; `/api/brief` 422 (thieu field) / 503 (chua co key) / silent-drop (honeypot + fast-bot). Lighthouse/LCP/CLS + build prod + Vercel preview = SAU khi push (build local fail do exFAT).
+- ⚠️ CAN lam de chay that: tren Vercel them `RESEND_API_KEY` + `STUDIO_NOTIFY_EMAIL` (+ optional `BRIEF_FROM_EMAIL`); upload anh that + dien noi dung + Zalo link qua /studio.
+
 ## [2026-06-13] Nang cap quan tri Studio (admin UX) — Tier 1 + drag-to-reorder
 - Desk structure tuy bien (sanity/deskStructure.ts): sidebar theo thu tu trang (Hero -> ... -> Final CTA), singleton mo 1-click (bo "list of one"), divider tach nhom Settings (Site/Contact/SEO). Wire qua structureTool({structure}).
 - Field groups (tab) cho singleton lon: Hero (Content/Buttons/Details), Final CTA (Content/Buttons), Site Settings (Brand/Navigation/Footer).

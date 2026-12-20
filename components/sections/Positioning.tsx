@@ -10,13 +10,14 @@
 import { Fragment } from 'react';
 
 import { FeatureProject } from '@/components/sections/FeatureProject';
-import type { PositioningData } from '@/lib/types';
+import type { FeatureProjectData, PositioningData } from '@/lib/types';
 
 type PositioningProps = {
 	data: PositioningData;
+	feature: FeatureProjectData;
 };
 
-export function Positioning({ data }: PositioningProps) {
+export function Positioning({ data, feature }: PositioningProps) {
 	return (
 		<>
 			<section className="intro-state" id="positioning" data-reveal>
@@ -47,7 +48,7 @@ export function Positioning({ data }: PositioningProps) {
 				</div>
 			</section>
 
-			<FeatureProject />
+			<FeatureProject data={feature} />
 		</>
 	);
 }

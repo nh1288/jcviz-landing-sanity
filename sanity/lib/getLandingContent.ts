@@ -17,6 +17,7 @@ import { cache } from 'react';
 import { fallbackContent } from '@/lib/fallbackContent';
 import type {
 	ContactInfo,
+	FeatureProjectData,
 	FinalCtaData,
 	HeroData,
 	LandingContent,
@@ -37,6 +38,7 @@ import { client } from './client';
 import { portableTextToManifestoLines } from './portableText';
 import {
 	CONTACT_INFO_QUERY,
+	FEATURE_PROJECT_QUERY,
 	FINAL_CTA_QUERY,
 	HERO_QUERY,
 	PORTFOLIO_ITEMS_QUERY,
@@ -87,6 +89,7 @@ export const getLandingContent = cache(
 				site,
 				hero,
 				positioningRaw,
+				feature,
 				services,
 				valuePoints,
 				projectTypes,
@@ -101,6 +104,7 @@ export const getLandingContent = cache(
 				reader.fetch<SiteSettings | null>(SITE_SETTINGS_QUERY, {}, options),
 				reader.fetch<HeroData | null>(HERO_QUERY, {}, options),
 				reader.fetch<SanityPositioning | null>(POSITIONING_QUERY, {}, options),
+				reader.fetch<FeatureProjectData | null>(FEATURE_PROJECT_QUERY, {}, options),
 				reader.fetch<Service[] | null>(SERVICES_QUERY, {}, options),
 				reader.fetch<ValuePoint[] | null>(VALUE_POINTS_QUERY, {}, options),
 				reader.fetch<ProjectType[] | null>(PROJECT_TYPES_QUERY, {}, options),
@@ -119,6 +123,7 @@ export const getLandingContent = cache(
 					? mergeHero(hero)
 					: fallbackContent.hero,
 				positioning: buildPositioning(positioningRaw),
+				feature: feature?.headline ? feature : fallbackContent.feature,
 				services: nonEmpty(services) ?? fallbackContent.services,
 				valuePoints: nonEmpty(valuePoints) ?? fallbackContent.valuePoints,
 				projectTypes: nonEmpty(projectTypes) ?? fallbackContent.projectTypes,

@@ -6,6 +6,7 @@
  * by `placeholderVariant`.
  */
 
+import { SanityImage } from '@/components/ui/SanityImage';
 import type { PortfolioItem } from '@/lib/types';
 
 type PortfolioPreviewProps = {
@@ -43,20 +44,14 @@ export function PortfolioPreview({ items }: PortfolioPreviewProps) {
 				{sorted.map((item, idx) => {
 					const span = item.gridSpan ?? 'g-1';
 					const placeholder = item.placeholderVariant ?? 'ph-master';
-					const bgStyle: React.CSSProperties | undefined = item.image
-						? {
-								backgroundImage: `url(${item.image.src})`,
-								backgroundSize: 'cover',
-								backgroundPosition: 'center',
-							}
-						: undefined;
 					return (
 						<div className={`g-item ${span}`} data-reveal key={idx}>
-							<div
-								className={`ph ${placeholder}`}
-								style={bgStyle}
-								aria-label={item.image?.alt}
-							></div>
+							<div className={`ph ${placeholder}`}></div>
+							<SanityImage
+								image={item.image}
+								className="media-fill"
+								sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 33vw"
+							/>
 							<div className="label">
 								<span className="ti">{item.title}</span>
 								{item.subLabel ? (

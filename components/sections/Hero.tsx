@@ -11,6 +11,7 @@
 
 import { Button } from '@/components/ui/Button';
 import { Marquee } from '@/components/ui/Marquee';
+import { SanityImage } from '@/components/ui/SanityImage';
 import type { HeroData } from '@/lib/types';
 
 type HeroProps = {
@@ -25,6 +26,12 @@ export function Hero({ data }: HeroProps) {
 		<>
 			<section className="hero" id="hero">
 				<div className="hero-media">
+					<SanityImage
+						image={data.backgroundImage}
+						className="hero-img"
+						sizes="100vw"
+						priority
+					/>
 					<div className="frame"></div>
 					<div className="haze"></div>
 					<div className="bloom"></div>

@@ -51,6 +51,33 @@ export function ScrollFx() {
 				.forEach((el) => el.classList.add('in'));
 		}
 
+		// 1b. Reveal the hash target instantly on load / menu jump, so the
+		// section jumped to shows its content immediately instead of waiting
+		// for the intersection observer to fade it in.
+		const revealNow = (el: Element | null) => {
+			if (!el) return;
+			if (el.matches('[data-reveal]')) el.classList.add('in');
+			el.querySelectorAll('[data-reveal]').forEach((c) =>
+				c.classList.add('in'),
+			);
+		};
+		const revealHashTarget = () => {
+			const hash = window.location.hash;
+			if (!hash || hash.length < 2) return;
+			revealNow(document.getElementById(decodeURIComponent(hash.slice(1))));
+		};
+		const onAnchorClick = (e: MouseEvent) => {
+			const anchor = (e.target as HTMLElement | null)?.closest?.(
+				'a[href^="#"]',
+			);
+			const href = anchor?.getAttribute('href');
+			if (!href || href === '#') return;
+			revealNow(document.getElementById(decodeURIComponent(href.slice(1))));
+		};
+		revealHashTarget();
+		window.addEventListener('hashchange', revealHashTarget);
+		document.addEventListener('click', onAnchorClick);
+
 		// 2. Sticky nav shrink.
 		const nav = document.querySelector<HTMLElement>('nav.top');
 		const onScroll = () => {
@@ -127,6 +154,8 @@ export function ScrollFx() {
 		return () => {
 			io?.disconnect();
 			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('hashchange', revealHashTarget);
+			document.removeEventListener('click', onAnchorClick);
 			if (parallaxActive) {
 				window.removeEventListener('mousemove', onMouseMove);
 				window.cancelAnimationFrame(rafId);

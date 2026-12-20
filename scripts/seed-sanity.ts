@@ -156,6 +156,21 @@ function buildSingletons() {
 		detailParagraphs: c.positioning.detailParagraphs,
 	};
 
+	const featureProject = {
+		_id: 'featureProject',
+		_type: 'featureProject',
+		visible: c.feature.visible,
+		label: c.feature.label,
+		reelLabel: c.feature.reelLabel,
+		headline: c.feature.headline,
+		accent: c.feature.accent,
+		client: c.feature.client,
+		scope: c.feature.scope,
+		year: c.feature.year,
+		location: c.feature.location,
+		// image: intentionally omitted — uploaded later via Studio.
+	};
+
 	const studioSection = {
 		_id: 'studioSection',
 		_type: 'studioSection',
@@ -198,6 +213,7 @@ function buildSingletons() {
 		siteSettings,
 		heroSection,
 		positioningSection,
+		featureProject,
 		studioSection,
 		finalCta,
 		contactInfo,
@@ -312,7 +328,7 @@ async function main() {
 	await commit('teamMembers', buildTeamMembers(c.team));
 
 	const total =
-		7 +
+		8 +
 		c.services.length +
 		c.valuePoints.length +
 		c.projectTypes.length +

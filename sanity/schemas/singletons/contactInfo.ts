@@ -34,7 +34,7 @@ export const contactInfo = defineType({
 			name: 'bookingStatus',
 			title: 'Booking status eyebrow',
 			type: 'string',
-			description: 'e.g. "— Now booking · Q3 2026". Used by the final CTA section if its own eyebrow is empty.',
+			description: 'e.g. "— Now booking". Used by the final CTA section if its own eyebrow is empty.',
 		}),
 	],
 	preview: {

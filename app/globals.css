@@ -355,6 +355,19 @@ section.block{position:relative;padding:140px 32px;z-index:2}
 
 .ph-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
 
+/* Real CMS images (next/image fill) layer over the neutral .ph placeholder,
+   below the gradient overlay (::after) and labels/tags. */
+.media-fill{z-index:1;transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.service .visual::after,.g-item::after{z-index:2}
+.service .visual .tag{z-index:3}
+.g-item .label{z-index:3}
+.service:hover .media-fill,.g-item:hover .media-fill{transform:scale(1.04)}
+/* Hero background image sits behind every atmospheric layer (DOM order). */
+.hero-img{z-index:0}
+@media (prefers-reduced-motion:reduce){
+  .media-fill{transition:none}
+}
+
 /* VALUE SECTION */
 .value-section{padding-top:0}
 .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
@@ -545,9 +558,12 @@ footer.foot{padding:80px 32px 32px;border-top:1px solid var(--line);
   .marquee-item{font-size:19px;gap:36px}
 }
 
-/* in-view reveals */
+/* anchored sections clear the fixed nav when jumped to via the menu */
+section[id]{scroll-margin-top:100px}
+
+/* in-view reveals — content settles within 0.6s of entering the viewport */
 [data-reveal]{opacity:0;transform:translateY(20px);
-  transition:opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1)}
+  transition:opacity .6s cubic-bezier(.4,0,.2,1), transform .6s cubic-bezier(.4,0,.2,1)}
 [data-reveal].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   [data-reveal]{opacity:1;transform:none;transition:none}
@@ -573,6 +589,10 @@ footer.foot{padding:80px 32px 32px;border-top:1px solid var(--line);
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='xMidYMax slice'><g fill='%23D4B173' fill-opacity='0.05' stroke='%23D4B173' stroke-opacity='0.3' stroke-width='1'><rect x='20' y='300' width='80' height='300'/><rect x='110' y='220' width='60' height='380'/><rect x='180' y='380' width='100' height='220'/><rect x='290' y='180' width='70' height='420'/><rect x='370' y='340' width='120' height='260'/><rect x='500' y='260' width='90' height='340'/><rect x='600' y='400' width='60' height='200'/><rect x='670' y='300' width='110' height='300'/><rect x='790' y='160' width='80' height='440'/><rect x='880' y='360' width='130' height='240'/><rect x='1020' y='240' width='70' height='360'/><rect x='1100' y='320' width='100' height='280'/><rect x='1210' y='200' width='90' height='400'/><rect x='1310' y='370' width='140' height='230'/><rect x='1460' y='270' width='90' height='330'/></g></svg>");
   -webkit-mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 38%, #000 100%);
   mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 38%, #000 100%)}
+
+.fp-img{z-index:0}
+.fp-scrim{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg, rgba(8,7,6,.35) 0%, rgba(8,7,6,.12) 42%, rgba(8,7,6,.78) 100%)}
 
 .fp-inner{position:relative;z-index:1;width:100%;min-height:88vh;display:flex;flex-direction:column;
   justify-content:space-between;padding:clamp(28px,4vw,64px) clamp(20px,5vw,96px)}
@@ -705,4 +725,38 @@ footer.foot{padding:80px 32px 32px;border-top:1px solid var(--line);
 }
 @media (prefers-reduced-motion:reduce){
   .studio-portrait img,.studio-monogram,.studio-index{transition:none}
+}
+
+/* ============================================================
+   PROJECT BRIEF FORM — in the Final CTA. Cinematic dark fields,
+   gold focus ring (inherited from global :focus-visible).
+   ============================================================ */
+.brief-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.brief-form{margin-top:40px;max-width:720px;text-align:left}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.brief-form .field{display:flex;flex-direction:column;gap:8px}
+.brief-form .field-wide{grid-column:1 / -1}
+.brief-form .field > span{font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+.brief-form input,.brief-form select,.brief-form textarea{
+  font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);
+  background:rgba(245,239,227,.03);border:1px solid var(--line-strong);
+  border-radius:0;padding:13px 14px;transition:border-color .25s ease,background .25s ease}
+.brief-form textarea{resize:vertical;min-height:96px}
+.brief-form input:hover,.brief-form select:hover,.brief-form textarea:hover{border-color:var(--line-strong)}
+.brief-form input:focus,.brief-form select:focus,.brief-form textarea:focus{
+  outline:none;border-color:var(--gold);background:rgba(212,177,115,.06)}
+.brief-form select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.brief-form select option{background:var(--bg-2);color:var(--ink)}
+.brief-form .btn{margin-top:28px}
+.brief-error{margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;
+  letter-spacing:.04em;color:#E8A08A}
+.brief-done{margin-top:40px;max-width:560px;text-align:left;
+  padding:28px 32px;border:1px solid var(--gold);background:rgba(212,177,115,.05)}
+.brief-done .eyebrow{display:block;margin-bottom:10px}
+.brief-done p{margin:0;font-size:16px;line-height:26px;color:var(--ink-dim)}
+.final-contact{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:32px}
+
+@media (max-width:640px){
+  .brief-grid{grid-template-columns:1fr}
 }

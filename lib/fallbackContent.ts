@@ -129,6 +129,19 @@ export const fallbackContent: LandingContent = {
 		],
 	},
 
+	feature: {
+		visible: true,
+		label: 'Feature Project / 001',
+		reelLabel: 'Real Estate Visual Reel · 2026',
+		headline:
+			'A 142-hectare riverside township\nbuilt one frame at a time.',
+		accent: 'riverside township',
+		client: 'Confidential real estate developer',
+		scope: 'Masterplan · Still Images · Brand Film',
+		year: '2025 — 2026',
+		location: 'Việt Nam',
+	},
+
 	services: [
 		{
 			order: 1,
@@ -330,42 +343,42 @@ export const fallbackContent: LandingContent = {
 	portfolioItems: [
 		{
 			order: 1,
-			title: "Riverbend Heights — Bird's Eye",
+			title: "Masterplan — Bird's Eye",
 			subLabel: 'Masterplan · 2026',
 			gridSpan: 'g-1',
 			placeholderVariant: 'ph-master',
 		},
 		{
 			order: 2,
-			title: 'Villa Aria — Twilight',
+			title: 'Villa — Twilight',
 			subLabel: 'Villa & Low-rise · 2025',
 			gridSpan: 'g-2',
 			placeholderVariant: 'ph-villa',
 		},
 		{
 			order: 3,
-			title: 'Boulevard 88 — Evening',
+			title: 'Shophouse Street — Evening',
 			subLabel: 'Commercial Street · 2025',
 			gridSpan: 'g-3',
 			placeholderVariant: 'ph-shop',
 		},
 		{
 			order: 4,
-			title: 'Crescent Park — Clubhouse',
+			title: 'Clubhouse — Landscape',
 			subLabel: 'Landscape & Amenity · 2026',
 			gridSpan: 'g-4',
 			placeholderVariant: 'ph-land',
 		},
 		{
 			order: 5,
-			title: 'Aurora Bay — Resort',
+			title: 'Resort — Hospitality',
 			subLabel: 'Resort / Hospitality · 2026',
 			gridSpan: 'g-5',
 			placeholderVariant: 'ph-camp',
 		},
 		{
 			order: 6,
-			title: 'The Spire — Night View',
+			title: 'Tower — Night View',
 			subLabel: 'Night View · 2025',
 			gridSpan: 'g-6',
 			placeholderVariant: 'ph-apt',
@@ -417,7 +430,8 @@ export const fallbackContent: LandingContent = {
 	],
 
 	finalCta: {
-		eyebrow: '— Now booking · Q3 2026',
+		showBooking: true,
+		eyebrow: '— Now booking',
 		headline: {
 			partA: 'Ready to turn your project vision into',
 			accentB: 'market-ready visuals',
@@ -440,7 +454,7 @@ export const fallbackContent: LandingContent = {
 		email: 'studio@jcviz.vn',
 		phone: '0246 6868 006',
 		address: '4th Floor · AZ Sky Tower\nDinh Cong Ward · Hanoi',
-		bookingStatus: '— Now booking · Q3 2026',
+		bookingStatus: '— Now booking',
 	},
 
 	seo: {

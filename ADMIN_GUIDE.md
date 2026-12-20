@@ -142,7 +142,7 @@ Landing render 3 cột × 2 hàng. Order quyết định thứ tự.
 
 1. Sidebar → **Portfolio Item** → list 6 documents
 2. Field:
-   - **Title** — vd `Riverbend Heights — Bird's Eye`
+   - **Title** — vd `Masterplan — Bird's Eye`
    - **Sub-label** — dòng mono phía dưới, vd `Masterplan · 2026`
    - **Image** — upload ảnh render thật. **Alt text bắt buộc.**
    - **Placeholder gradient (fallback)** — chọn 1 trong 6 gradient màu (ph-master / ph-villa / ph-shop / ph-apt / ph-land / ph-camp). Dùng khi chưa có ảnh.
@@ -162,7 +162,7 @@ Landing render 3 cột × 2 hàng. Order quyết định thứ tự.
 
 1. Sidebar → **Final CTA Section**
 2. Field:
-   - **Eyebrow** — dòng nhỏ trên headline, vd `— Now booking · Q3 2026`
+   - **Eyebrow** — dòng nhỏ trên headline, vd `— Now booking`
    - **Headline → 5 parts** (giống Hero — partA / accentA / partB / accentB / suffix)
    - **Body** — đoạn mô tả ngắn dưới headline
    - **Primary CTA** — nút vàng (label + mode + destination)

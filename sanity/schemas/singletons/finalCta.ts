@@ -14,10 +14,18 @@ export const finalCta = defineType({
 	],
 	fields: [
 		defineField({
+			name: 'showBooking',
+			title: 'Show booking label',
+			type: 'boolean',
+			description: 'Toggle the "Now booking" eyebrow on or off.',
+			initialValue: true,
+			group: 'content',
+		}),
+		defineField({
 			name: 'eyebrow',
-			title: 'Eyebrow',
+			title: 'Booking label',
 			type: 'string',
-			description: 'e.g. "— Now booking · Q3 2026". Falls back to contactInfo.bookingStatus if empty.',
+			description: 'e.g. "— Now booking". Shown above the headline when "Show booking label" is on.',
 			group: 'content',
 		}),
 		defineField({

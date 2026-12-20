@@ -6,6 +6,7 @@
  * imagery is uploaded. Real images can replace the placeholder later.
  */
 
+import { SanityImage } from '@/components/ui/SanityImage';
 import type { Service } from '@/lib/types';
 
 type ServicesProps = {
@@ -44,6 +45,11 @@ export function Services({ items }: ServicesProps) {
 								<div className={`ph ph-${visual}`}>
 									<ServiceSilhouette />
 								</div>
+								<SanityImage
+									image={service.image}
+									className="media-fill"
+									sizes="(max-width:1100px) 100vw, 50vw"
+								/>
 								{service.tagLabel ? (
 									<span className="tag">{service.tagLabel}</span>
 								) : null}

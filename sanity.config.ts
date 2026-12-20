@@ -30,6 +30,7 @@ const SINGLETON_TYPES = new Set([
 	'siteSettings',
 	'heroSection',
 	'positioningSection',
+	'featureProject',
 	'studioSection',
 	'finalCta',
 	'contactInfo',

@@ -21,7 +21,10 @@ const CTA_FRAGMENT = `{
 const IMAGE_FRAGMENT = `{
 	"src": asset->url,
 	alt,
-	caption
+	caption,
+	"width": asset->metadata.dimensions.width,
+	"height": asset->metadata.dimensions.height,
+	"lqip": asset->metadata.lqip
 }`;
 
 export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
@@ -29,6 +32,7 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
 	tagline,
 	brandName,
 	brandSub,
+	zaloUrl,
 	navItems[]{label, href},
 	footerDescription,
 	footerColumns[]{
@@ -41,6 +45,7 @@ export const HERO_QUERY = `*[_type == "heroSection"][0]{
 	eyebrow,
 	headline${HEADLINE_FRAGMENT},
 	subheadline,
+	backgroundImage${IMAGE_FRAGMENT},
 	primaryCta${CTA_FRAGMENT},
 	secondaryCta${CTA_FRAGMENT},
 	topMeta{studioLocation, studioBuilding, reelLabel, reelVolume},
@@ -56,6 +61,19 @@ export const POSITIONING_QUERY = `*[_type == "positioningSection"][0]{
 	detailEyebrow,
 	detailHeadline${HEADLINE_FRAGMENT},
 	detailParagraphs
+}`;
+
+export const FEATURE_PROJECT_QUERY = `*[_type == "featureProject"][0]{
+	label,
+	reelLabel,
+	headline,
+	accent,
+	client,
+	scope,
+	year,
+	location,
+	image${IMAGE_FRAGMENT},
+	visible
 }`;
 
 export const STUDIO_SECTION_QUERY = `*[_type == "studioSection"][0]{
@@ -74,6 +92,7 @@ export const TEAM_MEMBERS_QUERY = `*[_type == "teamMember" && visible != false] 
 }`;
 
 export const FINAL_CTA_QUERY = `*[_type == "finalCta"][0]{
+	showBooking,
 	eyebrow,
 	headline${HEADLINE_FRAGMENT},
 	body,
